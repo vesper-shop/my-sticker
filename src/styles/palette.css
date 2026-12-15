@@ -1,0 +1,27 @@
+/* Physical colours. Components use the semantic roles in tokens.css, never these. */
+:root {
+  /* Dusk paper: the light theme. */
+  --palette-cream: #fbf6ec;
+  --palette-paper: #fffdf8;
+  --palette-sand: #f2e9d8;
+  --palette-sand-line: #e3d6bf;
+  --palette-ink: #1f1d1a;
+  --palette-ink-soft: #5e5850;
+
+  /* Coal: the dark theme, warm near-black like her hair. */
+  --palette-coal: #141312;
+  --palette-coal-raised: #1d1c1a;
+  --palette-coal-muted: #292724;
+  --palette-coal-line: #3a3733;
+  --palette-chalk: #f3eee6;
+  --palette-chalk-soft: #b0a99f;
+
+  /* Vesper: hair tips, her two eyes, matcha. */
+  --palette-gold-deep: #875800;
+  --palette-gold: #f2c46d;
+  --palette-ice-deep: #2d5bd0;
+  --palette-ice: #9cc0ff;
+  --palette-matcha-deep: #476f2b;
+  --palette-matcha: #a6d185;
+  --palette-white: #ffffff;
+}

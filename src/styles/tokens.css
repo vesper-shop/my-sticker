@@ -1,0 +1,51 @@
+@import "./palette.css";
+
+:root {
+  color-scheme: light;
+  --color-background: var(--palette-cream);
+  --color-surface: var(--palette-paper);
+  --color-muted: var(--palette-sand);
+  --color-line: var(--palette-sand-line);
+  --color-text: var(--palette-ink);
+  --color-text-soft: var(--palette-ink-soft);
+  --color-accent: var(--palette-gold-deep);
+  --color-eye-left: var(--palette-ice-deep);
+  --color-eye-right: var(--palette-gold-deep);
+  --color-matcha: var(--palette-matcha-deep);
+  --color-sticker-tile: var(--palette-paper);
+  --color-sticker-outline: var(--palette-white);
+  --color-on-accent: var(--palette-paper);
+  --color-art-paper: var(--palette-white);
+
+  --font-sans:
+    "Plus Jakarta Sans Variable", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 999px;
+  --shadow-soft: 0 1px 2px rgb(31 27 46 / 0.06), 0 8px 24px rgb(31 27 46 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(31 27 46 / 0.08), 0 16px 32px rgb(31 27 46 / 0.14);
+  --page-width: 1120px;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-background: var(--palette-coal);
+  --color-surface: var(--palette-coal-raised);
+  --color-muted: var(--palette-coal-muted);
+  --color-line: var(--palette-coal-line);
+  --color-text: var(--palette-chalk);
+  --color-text-soft: var(--palette-chalk-soft);
+  --color-accent: var(--palette-gold);
+  --color-eye-left: var(--palette-ice);
+  --color-eye-right: var(--palette-gold);
+  --color-matcha: var(--palette-matcha);
+  --color-sticker-tile: var(--palette-coal-raised);
+  --color-sticker-outline: var(--palette-white);
+  --color-on-accent: var(--palette-coal);
+  --color-art-paper: var(--palette-white);
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.35), 0 18px 36px rgb(0 0 0 / 0.4);
+}

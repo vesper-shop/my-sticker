@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "vesper-stickers",
+      "type": "skill-md",
+      "description": "Pick a Vesper chat sticker for a mood, or look up Vesper's character design. Use when asked for a Vesper sticker or how Vesper looks.",
+      "url": "/.well-known/agent-skills/vesper-stickers/SKILL.md",
+      "digest": "sha256:1e6d8430e351ce8e820b74d6805c76227817a6c1a12198dd958a75ab55a3f9e2"
+    }
+  ]
+}

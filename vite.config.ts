@@ -1,6 +1,6 @@
 import { defineConfig } from "vite-plus";
 import react from "@vitejs/plugin-react";
-import { renderPage, sitemap, siteUrl } from "./scripts/site-metadata";
+import { llmsText, renderMarkdown, renderPage, sitemap, siteUrl } from "./scripts/site-metadata";
 
 export default defineConfig({
   lint: {
@@ -54,11 +54,14 @@ export default defineConfig({
                 '<meta name="robots" content="noindex" />\n    <!-- site-metadata:end -->',
               ),
           });
+          this.emitFile({ type: "asset", fileName: "index.md", source: renderMarkdown("en") });
+          this.emitFile({ type: "asset", fileName: "zh/index.md", source: renderMarkdown("zh") });
+          this.emitFile({ type: "asset", fileName: "llms.txt", source: llmsText() });
           this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemap() });
           this.emitFile({
             type: "asset",
             fileName: "robots.txt",
-            source: `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}sitemap.xml\n`,
+            source: `User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes\n\nSitemap: ${siteUrl}sitemap.xml\n`,
           });
         },
       },

@@ -3,7 +3,7 @@ import { expect, it } from "vite-plus/test";
 import english from "../src/content/site.json";
 import chinese from "../src/content/site.zh.json";
 import stickers from "../src/content/stickers.json";
-import { renderPage, siteUrl, themeColor } from "../scripts/site-metadata";
+import { renderMarkdown, renderPage, siteUrl, themeColor } from "../scripts/site-metadata";
 
 const shape = (value: unknown): unknown =>
   Array.isArray(value)
@@ -114,4 +114,8 @@ it("renders localized sharing tags and theme colours into the page", () => {
   expect(page).toContain(`"${themeColor("dark")}"`);
   expect(page).toContain(`content="${themeColor("light")}"`);
   expect(page).not.toMatch(/%THEME_|__THEME_KEY__/);
+  expect(page).toContain(`href="${siteUrl}zh/index.md"`);
+  expect(page).toContain(`<noscript><main><h1>${chinese.site.title}</h1>`);
+  expect(renderPage(page, "zh").match(/<noscript>/g)).toHaveLength(1);
+  expect(renderMarkdown("zh")).toContain(`> ${chinese.site.description}`);
 });

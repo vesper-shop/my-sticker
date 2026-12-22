@@ -67,6 +67,7 @@ export const llmsText = () =>
       return `- [${page.title}](${new URL(page.path, siteUrl).href}index.md) (${page.htmlLang}): ${page.description}`;
     }),
     `- [Telegram sticker set](${stickers.telegram})`,
+    "- [Vesper, the journal app named after her](https://noted-this.date/)",
     "- [Author](https://kawa.ee/)",
     "",
   ].join("\n");
@@ -97,7 +98,12 @@ export function renderPage(html: string, locale: Locale) {
     url,
     image,
     inLanguage: page.htmlLang,
-    author: { "@type": "Person", name: "Pleasure1234", url: "https://kawa.ee/" },
+    author: {
+      "@type": "Person",
+      "@id": "https://kawa.ee/#person",
+      name: "Pleasure1234",
+      url: "https://kawa.ee/",
+    },
   };
   const tags = [
     `<title>${escapeHtml(page.title)}</title>`,

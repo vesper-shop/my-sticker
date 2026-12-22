@@ -39,7 +39,13 @@ export function Wardrobe({ onOpen }: { onOpen: (id: string) => void }) {
           aria-label={`${labels.preview} · ${outfit.title}`}
           onClick={() => onOpen(outfit.id)}
         >
-          <img src={outfit.src} alt={outfit.alt} width={outfit.width} height={outfit.height} />
+          <img
+            src={outfit.src}
+            alt={outfit.alt}
+            width={outfit.width}
+            height={outfit.height}
+            loading="lazy"
+          />
         </button>
         <div className="outfit-copy">
           <h3>{isDefault ? wardrobe.current.title : outfit.title}</h3>

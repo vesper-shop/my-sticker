@@ -1,6 +1,7 @@
 import { mkdir, readdir, stat, writeFile } from "node:fs/promises";
 import sharp from "sharp";
 import stickers from "../src/content/stickers.json" with { type: "json" };
+import { portraitWidths } from "../src/lib/stickers.ts";
 
 const root = new URL("../", import.meta.url);
 const art = new URL("art/", root);
@@ -159,6 +160,12 @@ if (telegram) {
     const target = new URL(name.replace(/\.png$/, ".webp"), output);
     if (await stale(target, source))
       await sharp(source.pathname).webp({ quality: 86 }).toFile(target.pathname);
+  }
+  const portrait = new URL("qiye-portrait.png", art);
+  for (const width of portraitWidths) {
+    const target = new URL(`qiye-portrait-${width}.webp`, output);
+    if (await stale(target, portrait))
+      await sharp(portrait.pathname).resize(width).webp({ quality: 86 }).toFile(target.pathname);
   }
   for (const item of stickers.items) {
     const target = new URL(`${item.id}.webp`, cutouts);

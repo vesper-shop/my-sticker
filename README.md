@@ -7,6 +7,7 @@ Vite+.
 pnpm install --frozen-lockfile
 pnpm run dev        # generates assets, then starts Vite
 pnpm run build      # check, test, assets, build
+pnpm run perf       # Lighthouse budgets on the live site; needs the global lhci (npm:@lhci/cli)
 pnpm run telegram   # 512 × 512 PNGs and emoji.txt in telegram/v1/
 ```
 

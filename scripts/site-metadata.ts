@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import content from "../src/content/site.json" with { type: "json" };
 import { locales, pageMetadata, pagePath } from "../src/lib/metadata.ts";
 import type { Locale } from "../src/lib/locale.ts";
+import { portraitImage } from "../src/lib/stickers.ts";
 
 export const siteUrl = "https://sticker.kawa.ee/";
 
@@ -30,9 +31,11 @@ export function renderPage(html: string, locale: Locale) {
   const page = pageMetadata(locale);
   const url = new URL(page.path, siteUrl).href;
   const image = new URL(page.image, siteUrl).href;
+  const portrait = portraitImage(content.hero.portrait);
   const tags = [
     `<title>${escapeHtml(page.title)}</title>`,
     `<link rel="canonical" href="${url}" />`,
+    `<link rel="preload" as="image" imagesrcset="${portrait.srcSet}" imagesizes="${portrait.sizes}" fetchpriority="high" />`,
     ...locales.map(
       (language) =>
         `<link rel="alternate" hreflang="${pageMetadata(language).htmlLang}" href="${new URL(pagePath(language), siteUrl).href}" />`,

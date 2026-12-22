@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowUpRight, Send } from "lucide-react";
 import stickers from "../content/stickers.json";
 import { useContent } from "../lib/i18n";
-import { stickerSrc } from "../lib/stickers";
+import { portraitImage, stickerSrc } from "../lib/stickers";
 
 /** Stickers around the portrait; decorative copies of ones in the grid. */
 const around = ["sticker-01", "sticker-06", "sticker-23"];
@@ -41,6 +41,8 @@ export function Hero({ sheet }: { sheet: string }) {
         <div className="hero-moon">
           <img
             src={hero.portrait.src}
+            {...portraitImage(hero.portrait)}
+            fetchPriority="high"
             alt={hero.portrait.alt}
             width={hero.portrait.width}
             height={hero.portrait.height}
